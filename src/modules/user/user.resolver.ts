@@ -1,11 +1,11 @@
 import { Args, Query, Resolver } from '@nestjs/graphql';
-import { OTUserModel } from '../../common/models/user.model.js';
+import { UserModel } from '../../common/models/user.model.js';
 import { UserService } from './user.service.js';
 
-@Resolver(() => OTUserModel)
+@Resolver(() => UserModel)
 export class UserResolver {
   constructor(private readonly service: UserService) {}
-  @Query(() => OTUserModel)
+  @Query(() => UserModel)
   user(@Args('name', { type: () => String }) name: string) {
     return this.service.getByName(name);
   }

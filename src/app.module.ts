@@ -1,13 +1,15 @@
+import { ConfigModule } from '@nestjs/config';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { AppResolver } from './app.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
-import { UserModule } from './modules/user/user.module.js';
+import { MODULES } from './modules/module.js';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: true,
@@ -15,7 +17,7 @@ import { UserModule } from './modules/user/user.module.js';
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
     PrismaModule,
-    UserModule,
+    ...MODULES,
   ],
   providers: [AppResolver],
 })

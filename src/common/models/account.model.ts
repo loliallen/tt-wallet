@@ -1,12 +1,28 @@
-import { Field, Int, ObjectType } from '@nestjs/graphql';
-import { AccountModel } from '../../generated/prisma/models.js';
+import { Field, Float, Int, ObjectType } from '@nestjs/graphql';
+import { TransactionModel } from './tx.model.js';
 
 @ObjectType()
-export class OTAccountModel implements AccountModel {
+export class AccountModel {
   @Field(() => Int)
-  id: number;
+  id: AccountID;
+
+  @Field(() => Float, { nullable: true })
+  balance?: number;
+
+  @Field(() => Float, { nullable: true })
+  available?: number;
+
   @Field(() => String)
   currency: string;
-  @Field(() => Int)
-  userId: number;
+
+  @Field(() => [TransactionModel], { nullable: true })
+  transactions: TransactionModel[];
+
+  @Field(() => [TransactionModel], { nullable: true })
+  outgoing?: TransactionModel[];
+
+  @Field(() => [TransactionModel], { nullable: true })
+  incoming?: TransactionModel[];
 }
+
+export type AccountID = number
