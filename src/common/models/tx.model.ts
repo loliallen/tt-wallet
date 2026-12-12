@@ -14,7 +14,7 @@ registerEnumType(TransactionStatus, {
 @ObjectType('Transaction')
 export class TransactionModel {
   @Field(() => Int)
-  id: number;
+  id: TransactionId;
 
   @Field(() => Int, { nullable: true })
   accountFromId?: number | null;
@@ -34,3 +34,5 @@ export class TransactionModel {
   @Field(() => Date)
   createdAt: Date;
 }
+
+export type TransactionId = number;

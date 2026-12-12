@@ -25,4 +25,4 @@ export class AccountModel {
   incoming?: TransactionModel[];
 }
 
-export type AccountID = number
+export type AccountID = number;
